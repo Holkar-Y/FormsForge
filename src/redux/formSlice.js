@@ -56,9 +56,36 @@ const formSlice=createSlice({
             const targetForms=state.forms.find((form)=>form.id===Number(action.payload.formId));
 
             if(targetForms) {targetForms.questions.push(action.payload.question)};
+        },
+        deleteQuestion:(state,action)=>{
+            const targetForms=state.forms.find((form)=>form.id===Number(action.payload.formId));
+
+            if(targetForms){
+                targetForms.questions=targetForms.questions.filter((item)=>item.id !== action.payload.questionId)
+            }
+        },
+        editQuestion:(state,action)=>{
+            const targetForms=state.forms.find((form)=>form.id===Number(action.payload.formId));
+
+            if(targetForms){
+                const targetQuestion=targetForms.questions.find((question)=>question.id===Number(action.payload.questionId))
+
+                if(targetQuestion){
+                    targetQuestion.title=action.payload.title;
+                    targetQuestion.type=action.payload.type;
+                    targetQuestion.required=action.payload.required;
+                    targetQuestion.options=action.payload.options;
+                }
+            }
+        },
+        reorderQuestions:(state, action)=>{
+            const targetForm= state.forms.find((form)=> form.id===Number(action.payload.formId));
+            if(targetForm){
+                targetForm.questions=action.payload.questions;
+            }
         }
     }
 });
 
 export default formSlice.reducer;
-export const { addForm, updateForm, deleteForm, addQuestion } = formSlice.actions;
+export const { addForm, updateForm, deleteForm, addQuestion, deleteQuestion, editQuestion, reorderQuestions } = formSlice.actions;
