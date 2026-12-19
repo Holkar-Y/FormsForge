@@ -4,7 +4,7 @@ const FormCard = ({form, onEdit, onDelete, onBuild}) => {
         <h2 className="text-xl">{form.title}</h2>
         <p >{form.description}</p>
         <p className="font-extralight">{form.questions.length} questions</p>
-        <p className="font-extralight">{form.responses} responses</p>
+        <p className="font-extralight">{form.submissions.length} responses</p>
 
         <button className="bg-brand px-4 py-1 rounded-lg border text-fuchsia-100 border-transparent hover:border-brand-light" onClick={onEdit}>Edit</button>
 

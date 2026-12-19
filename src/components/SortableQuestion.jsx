@@ -20,38 +20,50 @@ const SortableQuestion = ({ item, onEdit, onDelete }) => {
       ref={setNodeRef}
       style={style}
       {...attributes}
-      className="border border-brand rounded-lg p-4"
+      className="bg-surface p-5 hover:shadow-md transition"
     >
-      <div className="flex justify-between items-center">
-        <h2 className="font-bold">
-          {item.title}
-          {item.required && <span>*</span>}
-        </h2>
+      <div className="flex justify-between items-start gap-4">
+        <div className="min-w-0">
+          <h2 className="font-semibold text-text-primary text-lg break-words">
+            {item.title} {item.required && (
+              <span className="text-brand ml-1">*</span>
+            )}
+          </h2>
+
+          <span className="inline-block mt-2 bg-brand-light text-brand text-xs font-medium px-3 py-1 rounded-full">{item.type}</span>
+        </div>
 
         <button
           type="button"
           {...listeners}
-          className="cursor-grab active:cursor-grabbing"
-        >
-          ⠿
-        </button>
+          className="text-brand text-2xl cursor-grab active:cursor-grabbing hover:bg-brand-light rounded-lg px-2"
+          title="Drag to reorder"
+        >⠿</button>
       </div>
 
-      <p>{item.type}</p>
+      {item.type === "Multiple Choice" && (
+        <div className="mt-4 flex flex-col gap-2">
+          {item.options?.map((option, index) => (
+            <div key={index} className="flex items-center gap-3 text-text-primary">
+              <span className="w-4 h-4 rounded-full border border-brand shrink-0" />
+              <p>{option}</p>
+            </div>
+          ))}
+        </div>
+      )}
 
-      {item.type === "Multiple Choice" &&
-        (item.options || []).map((option, index) => (
-          <p key={index}>{option}</p>
-        ))}
+      <div className="flex gap-3 pt-4">
+        <button
+          type="button"
+          onClick={() => onEdit(item)}
+          className="bg-brand-light text-brand px-4 py-2 rounded-lg font-medium hover:bg-brand hover:text-fuchsia-100 transition"
+        >Edit question</button>
 
-      <div className="flex gap-5 mt-3">
-        <button type="button" onClick={() => onEdit(item)}>
-          Edit question
-        </button>
-
-        <button type="button" onClick={() => onDelete(item.id)}>
-          Delete question
-        </button>
+        <button
+          type="button"
+          onClick={() => onDelete(item.id)}
+          className="text-brand border border-brand px-4 py-2 rounded-lg font-medium hover:bg-brand hover:text-fuchsia-100 transition"
+        >Delete question</button>
       </div>
     </div>
   );

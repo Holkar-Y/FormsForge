@@ -6,27 +6,37 @@ const defaultForms=[
         title:"Customer Feedback",
         description:"Collect customer opinions.",
         questions:[],
-        responses:24
+        published:false,
+        submissions:[]
     },
     {
         id: 2,
         title: "Product Launch",
         description: "Join us for the FormBuilder 2026 launch.",
         questions: [],
-        responses: 18
+        published:false,
+        submissions:[]
     },
     {
         id: 3,
         title: "Event Registration",
         description: "Reserve your seat.",
         questions: [],
-        responses: 32
+        published:false,
+        submissions:[]
     }
 ]
 const getInitialState=()=>{
     try{
         const savedForms=localStorage.getItem("forms");
-        return{ forms: savedForms? JSON.parse(savedForms): defaultForms};
+        return {
+            forms: savedForms
+                ? JSON.parse(savedForms).map((form) => ({
+                    ...form,
+                    submissions: form.submissions || []
+                }))
+                : defaultForms
+        };
     }catch{
         return{ forms:defaultForms};
     }
@@ -83,9 +93,28 @@ const formSlice=createSlice({
             if(targetForm){
                 targetForm.questions=action.payload.questions;
             }
+        },
+        publishForm:(state,action)=>{
+            const targetForm= state.forms.find((form)=> form.id===Number(action.payload.formId));
+            if(targetForm){
+                targetForm.published=true;
+            }
+        },
+        unpublishForm:(state,action)=>{
+            const targetForm= state.forms.find((form)=> form.id===Number(action.payload.formId));
+            if(targetForm){
+                targetForm.published=false;
+            }
+        },
+        addResponse:(state,action)=>{
+            const targetForm= state.forms.find((form)=> form.id===Number(action.payload.formId));
+            if(targetForm){
+                targetForm.submissions.push(action.payload.submission);
+            }
+
         }
     }
 });
 
 export default formSlice.reducer;
-export const { addForm, updateForm, deleteForm, addQuestion, deleteQuestion, editQuestion, reorderQuestions } = formSlice.actions;
+export const { addForm, updateForm, deleteForm, addQuestion, deleteQuestion, editQuestion, reorderQuestions,publishForm, unpublishForm, addResponse } = formSlice.actions;

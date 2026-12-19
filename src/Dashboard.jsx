@@ -19,8 +19,7 @@ const Dashboard = () => {
       id:Date.now(),
       title:formTitle,
       description:formDescription,
-      questions:[],
-      responses:0
+      questions:[]
     };
     dispatch(addForm(newForm));
     setFormTitle("");
