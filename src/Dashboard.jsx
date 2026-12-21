@@ -9,7 +9,8 @@ const Dashboard = () => {
   const[formTitle,setFormTitle]=useState("");
   const[formDescription,setDescription]=useState("");
   const[editingFormId,setEditingFormId]=useState(null);
-  
+
+  const navigate=useNavigate();
   const dispatch= useDispatch();
   const forms = useSelector((state)=>state.forms.forms);
 
@@ -45,8 +46,6 @@ const Dashboard = () => {
     if(!confirmDelete) return;
     dispatch(deleteForm(id));
   };
-
-  const navigate=useNavigate();
 
   return (
     <div className="flex min-h-screen">
@@ -85,6 +84,7 @@ const Dashboard = () => {
                 setDescription(form.description);
                 setIsModalOpen(true);
               }} 
+              onResponse={()=>navigate(`/forms/${form.id}/responses`)}
               onDelete={()=>handleDeleteForm(form.id)}
               onBuild={()=>navigate(`/forms/${form.id}/builder`)}
               />))}
