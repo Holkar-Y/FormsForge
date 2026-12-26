@@ -87,6 +87,7 @@ const Dashboard = () => {
               onResponse={()=>navigate(`/forms/${form.id}/responses`)}
               onDelete={()=>handleDeleteForm(form.id)}
               onBuild={()=>navigate(`/forms/${form.id}/builder`)}
+              onAnalytics={()=>navigate(`/forms/${form.id}/analytics`)}
               />))}
         </div>
 

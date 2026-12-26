@@ -156,9 +156,7 @@ const FormBuilder = () => {
           className="bg-brand text-fuchsia-100 px-5 py-2.5 rounded-lg hover:bg-fuchsia-900 transition font-medium"
         >Publish</button>
         )}
-        <p>
-  Status: {form.published ? "Published" : "Draft"}
-</p>
+        <p>Status: {form.published ? "Published" : "Draft"}</p>
 
 
       </div>
