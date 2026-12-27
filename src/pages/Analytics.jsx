@@ -35,11 +35,43 @@ const Analytics = () => {
         }
     })
 
+    const header=[
+        "Submitted At",
+        ...form.questions.map((question)=>question.title)
+    ]
+
+    const rows=form.submissions.map((submission)=>{return[
+        submission.submittedAt,
+        ...form.questions.map((question)=>{
+            return submission.answers[question.id] || "";
+        })
+    ]})
+
+     const escapeCsv=(value)=>{
+        return `"${String(value ?? "").replace(/"/g, '""')}"`
+     };
+
+     const csvContent=[header, ...rows].map((row)=>row.map(escapeCsv).join(",")).join("\n");
+
+     const handleExport=()=>{
+        const blob=new Blob([csvContent],{
+            type: "text/csv;charset=utf-8;"
+        });
+        const url=URL.createObjectURL(blob);
+        const link=document.createElement("a");
+        link.href=url;
+        link.download=`${form.title}-responses.csv`;
+        link.click();
+        URL.revokeObjectURL(url);
+     };
+
     return (
         <div className="min-h-screen bg-background text-text-primary p-8">
             <h1 className="text-3xl font-bold mb-8">
                 {form.title} - Analytics
             </h1>
+
+            <button onClick={handleExport} className="bg-brand text-white mb-5 px-5 py-3 rounded-lg hover:bg-fuchsia-900 transition-all">Export Responses CSV</button>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
