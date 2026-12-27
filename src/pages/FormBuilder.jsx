@@ -6,6 +6,7 @@ import { DndContext, closestCenter } from "@dnd-kit/core";
 import { SortableContext, verticalListSortingStrategy, arrayMove } from "@dnd-kit/sortable";
 import SortableQuestion from "../components/SortableQuestion";
 import FormPreview from '../components/FormPreview';
+import BackToDashboard from "../components/BackToDashboard";
 
 const FormBuilder = () => {
   const[isrequired,setIsRequired]=useState(false);
@@ -15,6 +16,7 @@ const FormBuilder = () => {
   const[options,setOptions]=useState([]);
   const[optionInput,setOptionInput]=useState("");
   const [isPreviewOpen, setIsPreviewOpen]=useState(false);
+  const [copied, setCopied]=useState(false);
 
   const dispatch=useDispatch();
 
@@ -93,9 +95,19 @@ const FormBuilder = () => {
     }
     dispatch(publishForm({formId:form.id}))
   }
+
+  const handleCopyLink=async()=>{
+    try{
+      await navigator.clipboard.writeText(formLink);
+      setCopied(true);
+    }catch{
+      alert("Unable to copy link. Please copy it manually.")
+    }
+  }
   
   const handleUnpublish=()=>{
-    dispatch(unpublishForm({formId:form.id}))
+    dispatch(unpublishForm({formId:form.id}));
+    setCopied(false);
   }
 
   const {formId}=useParams();
@@ -104,6 +116,9 @@ const FormBuilder = () => {
   state.forms.forms.find((item)=>item.id===Number(formId)));
 
   if(!form) return <h1>Form not found</h1>;
+
+  const formLink=`${window.location.origin}/forms/${form.id}/fill`;
+  // gets ur websites base URL
 
   const handleDragEnd=({active, over})=>{
     if(!over || active.id===over.id) return;
@@ -127,6 +142,7 @@ const FormBuilder = () => {
 
   return (
     <div className="min-h-screen bg-background text-text-primary px-4 py-8 md:px-8">
+      <div className='mb-6'><BackToDashboard/> </div>
     <div className='max-w-4xl mx-auto'>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
@@ -156,10 +172,30 @@ const FormBuilder = () => {
           className="bg-brand text-fuchsia-100 px-5 py-2.5 rounded-lg hover:bg-fuchsia-900 transition font-medium"
         >Publish</button>
         )}
-        <p>Status: {form.published ? "Published" : "Draft"}</p>
-
-
       </div>
+
+        {form.published && (
+          <div className="bg-brand-light border border-brand rounded-lg p-4">
+            <p className="text-text-primary font-semibold mb-2">
+              Share your form using:
+            </p>
+
+            <input
+              type="text"
+              readOnly
+              value={formLink}
+              className="w-full bg-background rounded-lg p-2 text-text-primary mb-2"
+            />
+
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              className="bg-brand text-fuchsia-100 px-4 py-2 rounded-lg hover:bg-fuchsia-900"
+            >
+              {copied ? "Copied!" : "Copy Link"}
+            </button>
+          </div>
+        )}
 
       {isPreviewOpen && (
         <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4'>

@@ -48,30 +48,34 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="flex min-h-screen">
-      <div className="bg-brand-dark text-fuchsia-100 p-10 flex flex-col gap-7 w-64">
-        <p>Form builder</p>
-        <p>My forms</p>
-        <p>FAQ & Contact</p>
-        <p>My Profile</p>
-      </div>
+    <div className="min-h-screen bg-background text-text-primary">
+    <div className="max-w-7xl mx-auto px-4 py-8 md:px-8">
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+        <div>
+          <h1 className="text-3xl font-bold text-text-primary">
+            Welcome to FormForge!
+          </h1>
 
-      <div className="bg-background text-text-primary flex-1 p-10 flex flex-col gap-3">
-        <div className="flex justify-between items-center">
-          <div>
-            <h1 className="text-2xl font-bold">Welcome to form builder!</h1>
-            <p className="font-extralight">Manage and organize your forms</p>
-          </div>
+          <p className="text-brand mt-2">
+            Manage and organize your forms in one place.
+          </p>
+        </div>
 
-          <button className="bg-brand text-fuchsia-100 p-2 rounded-lg hover:bg-fuchsia-900" onClick={()=>{
+        <button
+          className="bg-brand text-fuchsia-100 px-5 py-3 rounded-lg hover:bg-fuchsia-900 transition font-medium"
+          onClick={() => {
             setIsModalOpen(true);
             setEditingFormId(null);
             setDescription("");
             setFormTitle("");
-            }}>Create New Form</button>
-        </div>
+          }}
+        >
+          + Create New Form
+        </button>
+      </div>
 
-        <p>My forms</p>
+        <h2 className="text-xl font-bold text-text-primary">My Forms</h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {forms.map((form)=>(
@@ -123,8 +127,8 @@ const Dashboard = () => {
             </div>
           </div>
         </div>
-  )}
-
+        )}
+      </div>
       </div>
     </div>
   )

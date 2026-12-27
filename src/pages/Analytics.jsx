@@ -1,5 +1,6 @@
 import { useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
+import BackToDashboard from "../components/BackToDashboard";
 
 const Analytics = () => {
     const {formId}=useParams();
@@ -67,6 +68,9 @@ const Analytics = () => {
 
     return (
         <div className="min-h-screen bg-background text-text-primary p-8">
+            <div className="mb-6">
+                <BackToDashboard />
+            </div>
             <h1 className="text-3xl font-bold mb-8">
                 {form.title} - Analytics
             </h1>
