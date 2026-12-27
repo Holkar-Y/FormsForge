@@ -92,6 +92,7 @@ FormForge currently uses browser LocalStorage to persist forms and submitted res
 **Yashasvi Holkar**
 
 - GitHub: [Holkar-Y](https://github.com/Holkar-Y)
+- LinkedIn: [Yashasvi Holkar](https://www.linkedin.com/in/yashasvi-holkar-3b4443303/)
 
 ---
 
